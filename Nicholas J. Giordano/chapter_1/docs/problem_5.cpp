@@ -5,11 +5,7 @@
 #include <fstream>
 #include <iomanip>
 #include <iostream>
-#include <memory>
 #include <string>
-
-#include <gsl/gsl_errno.h>
-#include <gsl/gsl_odeiv2.h>
 
 namespace {
 
@@ -26,14 +22,6 @@ constexpr std::array<InitialCondition, 3> initial_conditions = {
     InitialCondition{100.0, 0.0},
     InitialCondition{0.0, 100.0},
     InitialCondition{50.0, 50.0}};
-
-int exchange_derivatives(double, const double populations[],
-                         double derivatives[], void* parameters) {
-    const auto* time_constant = static_cast<const double*>(parameters);
-    derivatives[0] = (-populations[0] + populations[1]) / *time_constant;
-    derivatives[1] = (populations[0] - populations[1]) / *time_constant;
-    return GSL_SUCCESS;
-}
 
 void exact_populations(double time, const InitialCondition& initial,
                        double& exact_na, double& exact_nb) {
@@ -86,22 +74,8 @@ bool write_gnuplot_script() {
 }  // namespace
 
 int main() {
-    gsl_set_error_handler_off();
-
-    double time_constant = tau;
-    gsl_odeiv2_system system = {exchange_derivatives, nullptr, 2,
-                                &time_constant};
-    using StepPtr =
-        std::unique_ptr<gsl_odeiv2_step, decltype(&gsl_odeiv2_step_free)>;
-
     for (std::size_t i = 0; i < initial_conditions.size(); ++i) {
         const auto& initial = initial_conditions[i];
-        StepPtr stepper(gsl_odeiv2_step_alloc(gsl_odeiv2_step_euler, 2),
-                        gsl_odeiv2_step_free);
-        if (!stepper) {
-            std::cerr << "Error: could not allocate the GSL Euler stepper\n";
-            return 1;
-        }
 
         std::ofstream data(data_filename(i));
         if (!data) {
@@ -124,15 +98,12 @@ int main() {
         const double initial_total = initial.na + initial.nb;
 
         for (int step = 1; step <= number_of_steps; ++step) {
-            double estimated_error[2];
-            const int status = gsl_odeiv2_step_apply(
-                stepper.get(), time, dt, populations, estimated_error, nullptr,
-                nullptr, &system);
-            if (status != GSL_SUCCESS) {
-                std::cerr << "Error: GSL Euler step failed: "
-                          << gsl_strerror(status) << '\n';
-                return 1;
-            }
+            const double derivative_na =
+                (-populations[0] + populations[1]) / tau;
+            const double derivative_nb =
+                (populations[0] - populations[1]) / tau;
+            populations[0] += derivative_na * dt;
+            populations[1] += derivative_nb * dt;
 
             time = step * dt;
             double exact_na = 0.0;

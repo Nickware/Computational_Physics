@@ -5,11 +5,7 @@
 #include <fstream>
 #include <iomanip>
 #include <iostream>
-#include <memory>
 #include <string>
-
-#include <gsl/gsl_errno.h>
-#include <gsl/gsl_odeiv2.h>
 
 namespace {
 
@@ -30,14 +26,6 @@ constexpr std::array<int, 4> step_counts = {10, 20, 50, 100};
 constexpr std::array<GrowthModel, 2> models = {
     GrowthModel{0.0, "b0"},
     GrowthModel{3.0, "b3"}};
-
-int population_derivative(double, const double population[],
-                          double derivative[], void* parameters) {
-    const auto* growth = static_cast<const GrowthParameters*>(parameters);
-    derivative[0] =
-        growth->a * population[0] - growth->b * population[0] * population[0];
-    return GSL_SUCCESS;
-}
 
 double exact_population(double time, double b) {
     if (b == 0.0) {
@@ -95,24 +83,12 @@ bool write_gnuplot_script() {
 }  // namespace
 
 int main() {
-    gsl_set_error_handler_off();
-
-    using StepPtr =
-        std::unique_ptr<gsl_odeiv2_step, decltype(&gsl_odeiv2_step_free)>;
-
     for (const auto& model : models) {
         GrowthParameters growth = {growth_rate, model.b};
-        gsl_odeiv2_system system = {population_derivative, nullptr, 1, &growth};
 
         for (std::size_t i = 0; i < step_counts.size(); ++i) {
             const int number_of_steps = step_counts[i];
             const double dt = final_time / number_of_steps;
-            StepPtr stepper(gsl_odeiv2_step_alloc(gsl_odeiv2_step_euler, 1),
-                            gsl_odeiv2_step_free);
-            if (!stepper) {
-                std::cerr << "Error: could not allocate the GSL Euler stepper\n";
-                return 1;
-            }
 
             const std::string filename = data_filename(model, i);
             std::ofstream data(filename);
@@ -130,15 +106,10 @@ int main() {
             double maximum_absolute_error = 0.0;
 
             for (int step = 1; step <= number_of_steps; ++step) {
-                double estimated_error[1];
-                const int status = gsl_odeiv2_step_apply(
-                    stepper.get(), time, dt, population, estimated_error,
-                    nullptr, nullptr, &system);
-                if (status != GSL_SUCCESS) {
-                    std::cerr << "Error: GSL Euler step failed: "
-                              << gsl_strerror(status) << '\n';
-                    return 1;
-                }
+                const double derivative =
+                    growth.a * population[0] -
+                    growth.b * population[0] * population[0];
+                population[0] += derivative * dt;
 
                 time = step * dt;
                 const double exact = exact_population(time, model.b);

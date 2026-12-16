@@ -5,11 +5,7 @@
 #include <fstream>
 #include <iomanip>
 #include <iostream>
-#include <memory>
 #include <string>
-
-#include <gsl/gsl_errno.h>
-#include <gsl/gsl_odeiv2.h>
 
 namespace {
 
@@ -17,13 +13,6 @@ constexpr double initial_velocity = 40.0;
 constexpr double initial_position = 0.0;
 constexpr double final_time = 10.0;
 constexpr std::array<int, 4> step_counts = {10, 20, 50, 100};
-
-int constant_velocity_derivative(double, const double[], double derivative[],
-                                 void* parameters) {
-    const auto* velocity = static_cast<const double*>(parameters);
-    derivative[0] = *velocity;
-    return GSL_SUCCESS;
-}
 
 std::string data_filename(std::size_t index) {
     return "problem_2_dt_" + std::to_string(index + 1) + ".dat";
@@ -64,23 +53,9 @@ bool write_gnuplot_script() {
 }  // namespace
 
 int main() {
-    gsl_set_error_handler_off();
-
-    double velocity_parameter = initial_velocity;
-    gsl_odeiv2_system system = {constant_velocity_derivative, nullptr, 1,
-                                &velocity_parameter};
-    using StepPtr =
-        std::unique_ptr<gsl_odeiv2_step, decltype(&gsl_odeiv2_step_free)>;
-
     for (std::size_t i = 0; i < step_counts.size(); ++i) {
         const int number_of_steps = step_counts[i];
         const double dt = final_time / number_of_steps;
-        StepPtr stepper(gsl_odeiv2_step_alloc(gsl_odeiv2_step_euler, 1),
-                        gsl_odeiv2_step_free);
-        if (!stepper) {
-            std::cerr << "Error: could not allocate the GSL Euler stepper\n";
-            return 1;
-        }
 
         std::ofstream data(data_filename(i));
         if (!data) {
@@ -98,16 +73,7 @@ int main() {
 
         double maximum_absolute_error = 0.0;
         for (int step = 1; step <= number_of_steps; ++step) {
-            double estimated_error[1];
-            const int status = gsl_odeiv2_step_apply(
-                stepper.get(), time, dt, position, estimated_error, nullptr,
-                nullptr, &system);
-            if (status != GSL_SUCCESS) {
-                std::cerr << "Error: GSL Euler step failed: "
-                          << gsl_strerror(status) << '\n';
-                return 1;
-            }
-
+            position[0] += initial_velocity * dt;
             time = step * dt;
             const double exact_position =
                 initial_position + initial_velocity * time;
