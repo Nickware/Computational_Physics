@@ -67,9 +67,9 @@ flowchart TD
     K --> C
 ```
 
-## C++ implementation with GSL and Gnuplot
+## C++ implementation and Gnuplot
 
-The [C++ program](problem_2.cpp) uses GSL's fixed-step Euler routine for the four step sizes. It writes the numerical position, exact position, and error to data files, and creates a Gnuplot script for a \(2\times2\) comparison plot.
+The [C++ program](problem_2.cpp) implements the Euler update directly for the four step sizes. It writes the numerical position, exact position, and error to data files, and creates a Gnuplot script for a \(2\times2\) comparison plot.
 
 With the Distrobox environment from the [environment guide](README.md) active, run this from the `docs` directory:
 

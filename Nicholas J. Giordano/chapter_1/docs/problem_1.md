@@ -49,30 +49,6 @@ $$
 
 This is the exact solution at every point on the time grid. Therefore the error should be zero mathematically; a program may report a very small nonzero error due to floating-point rounding.
 
-## C++ implementation with GSL and Gnuplot
-
-The [C++ program](problem_1.cpp) uses GSL's fixed-step Euler routine to integrate the differential equation for each step size. It writes one data file per step size, including the numerical solution, exact solution, and error. It also creates a Gnuplot script that plots all four comparisons in a \(2\times2\) layout.
-
-Gnuplot is a plotting program rather than a C++ library, so the program generates a `.gnuplot` script and the Makefile invokes the Gnuplot executable after the C++ program runs.
-
-Requirements: a C++ compiler, GSL development files (including `gsl-config`), GNU Make, and Gnuplot. From this directory, run:
-
-For a reusable Linux setup in Distrobox, see the [environment guide](README.md).
-
-```sh
-make plot
-```
-
-This builds and runs the program, then creates `problem_1.png`. To build and run the steps separately:
-
-```sh
-make
-./problem_1
-gnuplot problem_1.gnuplot
-```
-
-Use `make clean` to remove the executable and generated data and image files.
-
 ## Flowchart
 
 ```mermaid
@@ -91,3 +67,23 @@ flowchart TD
     G -- No --> K[Report final numerical and exact velocities]
     K --> C
 ```
+
+## C++ implementation and Gnuplot
+
+The [C++ program](problem_1.cpp) implements the Euler update directly for each step size. It writes one data file per step size, including the numerical solution, exact solution, and error, and creates a Gnuplot script for a \(2\times2\) comparison plot.
+
+For a reusable Linux setup in Distrobox, see the [environment guide](README.md). With C++, Make, and Gnuplot installed, run this from the `docs` directory:
+
+```sh
+make plot
+```
+
+This builds and runs the program, then creates `problem_1.png`. To build and run the steps separately:
+
+```sh
+make
+./problem_1
+gnuplot problem_1.gnuplot
+```
+
+Use `make clean` to remove the executables and generated data, scripts, and image files.

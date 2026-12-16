@@ -14,7 +14,7 @@
 
    Verify numerically that the Euler method gives the exact result for this case, and prove it analytically.
 
-   See the [pseudocode and flowchart for Problem 1](docs/problem_1.md).
+   See the [pseudocode, flowchart, and C++ implementation with Gnuplot for Problem 1](docs/problem_1.md).
 
 2. The position of an object moving horizontally with constant velocity \(v\) is described by
 
@@ -24,7 +24,7 @@
 
    $$x(t)=x(0)+vt.$$
 
-   See the [pseudocode, flowchart, and C++ implementation for Problem 2](docs/problem_2.md).
+   See the [pseudocode, flowchart, and C++ implementation with Gnuplot for Problem 2](docs/problem_2.md).
 
 3. Frictional force commonly increases as an object's velocity increases. For example, a parachute produces air drag larger than that which would normally occur without the parachute.
 
@@ -36,7 +36,7 @@
 
    Use the Euler method to solve for \(v(t)\), using \(a=10\) and \(b=1\). The velocity should approach a constant value at long times; this value is the terminal velocity.
 
-   See the [pseudocode, flowchart, and C++ implementation for Problem 3](docs/problem_3.md).
+   See the [pseudocode, flowchart, and C++ implementation with Gnuplot for Problem 3](docs/problem_3.md).
 
 4. Consider a radioactive-decay problem involving nuclei of types \(A\) and \(B\), with populations \(N_A(t)\) and \(N_B(t)\). Type \(A\) nuclei decay into type \(B\) nuclei, and type \(B\) nuclei also decay:
 
@@ -46,7 +46,7 @@
 
    where \(\tau_A\) and \(\tau_B\) are the decay time constants for nuclei \(A\) and \(B\), respectively. Use the Euler method to solve these coupled equations for \(N_A(t)\) and \(N_B(t)\). Explore the behavior for different values of the ratio \(\tau_A/\tau_B\).
 
-   See the [pseudocode, flowchart, and C++ implementation for Problem 4](docs/problem_4.md).
+   See the [pseudocode, flowchart, and C++ implementation with Gnuplot for Problem 4](docs/problem_4.md).
 
 5. Consider nuclei of types \(A\) and \(B\), but suppose that nuclei of type \(A\) decay into type \(B\), while nuclei of type \(B\) decay into type \(A\). The corresponding rate equations are
 
@@ -60,7 +60,7 @@
 
    $$\frac{dN_A}{dt}=\frac{dN_B}{dt}=0.$$
 
-   See the [pseudocode, flowchart, and C++ implementation for Problem 5](docs/problem_5.md).
+   See the [pseudocode, flowchart, and C++ implementation with Gnuplot for Problem 5](docs/problem_5.md).
 
 6. Population-growth problems often give rise to first-order rate equations. For example,
 
@@ -74,4 +74,4 @@
 
    Then solve the equation with \(a=10\) and \(b=3\). Give an intuitive explanation of the results.
 
-   See the [pseudocode, flowchart, and C++ implementation for Problem 6](docs/problem_6.md).
+   See the [pseudocode, flowchart, and C++ implementation with Gnuplot for Problem 6](docs/problem_6.md).

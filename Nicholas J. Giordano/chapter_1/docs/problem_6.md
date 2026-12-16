@@ -89,9 +89,9 @@ $$
 
 When \(N\) is small, the \(aN\) growth term dominates. As \(N\) increases, the opposing \(bN^2\) term becomes more important, and the population approaches the carrying capacity \(K\). At \(N=K\), the net growth rate is zero.
 
-## C++ implementation with GSL and Gnuplot
+## C++ implementation and Gnuplot
 
-The [C++ program](problem_6.cpp) integrates both models with GSL's fixed-step Euler method for each step size, compares the results with the exact solutions, and generates a Gnuplot comparison image.
+The [C++ program](problem_6.cpp) integrates both models with an explicit Euler update for each step size, compares the results with the exact solutions, and generates a Gnuplot comparison image.
 
 With the Distrobox environment from the [setup guide](README.md) active, run this from `docs`:
 

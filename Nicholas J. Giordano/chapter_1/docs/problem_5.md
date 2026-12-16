@@ -87,9 +87,9 @@ $$
 
 As \(t\) increases, the difference decays to zero and both populations approach \(S/2\). For the selected examples, \(S=100\), so the steady state is \(N_A=N_B=50\). The equal initial condition is already at steady state.
 
-## C++ implementation with GSL and Gnuplot
+## C++ implementation and Gnuplot
 
-The [C++ program](problem_5.cpp) integrates the two coupled equations with GSL's fixed-step Euler method. It writes numerical populations, exact populations, and the total population for each initial condition, then generates a Gnuplot script comparing the solutions.
+The [C++ program](problem_5.cpp) integrates the two coupled equations with an explicit Euler update. It writes numerical populations, exact populations, and the total population for each initial condition, then generates a Gnuplot script comparing the solutions.
 
 With the Distrobox environment from the [setup guide](README.md) active, run this from `docs`:
 

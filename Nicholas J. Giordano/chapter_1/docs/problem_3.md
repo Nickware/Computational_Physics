@@ -1,12 +1,12 @@
 # Problem 3: Velocity-Dependent Drag
 
-The velocity of the object obeys
+The object's velocity follows
 
 $$
 \frac{dv}{dt}=a-bv.
 $$
 
-The exercise specifies \(a=10\) and \(b=1\), but not an initial velocity or a time interval. To match the previous examples, assume \(v(0)=0\,\mathrm{m/s}\), integrate from \(t=0\) to \(t=10\,\mathrm{s}\), and use \(\Delta t=1.0,\ 0.5,\ 0.2,\ 0.1\,\mathrm{s}\).
+The exercise specifies \(a=10\) and \(b=1\), but does not give an initial velocity or a time interval. To match the preceding examples, assume \(v(0)=0\,\mathrm{m/s}\), integrate from \(t=0\) to \(t=10\,\mathrm{s}\), and use \(\Delta t=1.0,\ 0.5,\ 0.2,\ 0.1\,\mathrm{s}\).
 
 ## Pseudocode
 
@@ -26,58 +26,59 @@ for each dt in dt_values:
     for step = 1 to number_of_steps:
         v = v + (a - b * v) * dt
         time = step * dt
-        exact_velocity = (a / b) * (1 - exp(-b * time))
+        exact_velocity = (a / b) + (v_initial - a / b) * exp(-b * time)
         error = v - exact_velocity
         save(dt, time, numerical_velocity = v,
              exact_velocity, error)
 
     report(dt, final_numerical_velocity = v,
-           final_exact_velocity = (a / b) * (1 - exp(-b * t_final)))
+           final_exact_velocity = (a / b) + (v_initial - a / b)
+                                  * exp(-b * t_final))
 ```
 
-## Diagrama de flujo
+## Flowchart
 
 ```mermaid
 flowchart TD
-    A([Inicio]) --> B[Definir a = 10, b = 1, v_initial = 0, t_final = 10 y dt_values]
-    B --> C{¿Quedan valores de dt?}
-    C -- No --> Z([Fin])
-    C -- Sí --> D[Seleccionar dt y calcular number_of_steps = t_final / dt]
-    D --> E[Reiniciar v = v_initial y guardar valores iniciales]
-    E --> F[Definir step = 1]
-    F --> G{¿step <= number_of_steps?}
-    G -- Sí --> H[Actualizar v = v + (a - b * v) * dt]
-    H --> I[Calcular tiempo, solución exacta y error; guardar datos]
-    I --> J[Incrementar step]
+    A([Start]) --> B[Set a = 10, b = 1, v_initial = 0, t_final = 10, and dt_values]
+    B --> C{More dt values?}
+    C -- No --> Z([End])
+    C -- Yes --> D[Select dt and calculate number_of_steps]
+    D --> E[Reset v = v_initial and save initial values]
+    E --> F[Set step = 1]
+    F --> G{step <= number_of_steps?}
+    G -- Yes --> H[Update v = v + (a - b * v) * dt]
+    H --> I[Calculate time, exact velocity, and error; save results]
+    I --> J[Increment step]
     J --> G
-    G -- No --> K[Reportar resultados finales]
+    G -- No --> K[Report final numerical and exact velocities]
     K --> C
 ```
 
-## Solución exacta y velocidad terminal
+## Exact solution and terminal velocity
 
-Para \(v(0)=v_0\), la solución analítica es
+For \(v(0)=v_0\), the analytical solution is
 
 $$
 v(t)=\frac{a}{b}+\left(v_0-\frac{a}{b}\right)e^{-bt}.
 $$
 
-Con \(v_0=0\), \(a=10\) y \(b=1\):
+With \(v_0=0\), \(a=10\), and \(b=1\),
 
 $$
 v(t)=10\left(1-e^{-t}\right)\,\mathrm{m/s}.
 $$
 
-La velocidad terminal se obtiene al imponer \(dv/dt=0\), por lo que \(v_{\mathrm{terminal}}=a/b=10\,\mathrm{m/s}\). A diferencia de los dos primeros ejercicios, Euler no es exacto para esta ecuación; reducir \(\Delta t\) debe acercar la solución numérica a la exacta.
+The terminal velocity follows from setting \(dv/dt=0\), giving \(v_{\mathrm{terminal}}=a/b=10\,\mathrm{m/s}\). Unlike Problems 1 and 2, Euler's method is not exact for this equation; decreasing \(\Delta t\) should bring the numerical solution closer to the analytical solution.
 
-## Código C++ con GSL y Gnuplot
+## C++ implementation and Gnuplot
 
-El [programa C++](problem_3.cpp) integra la ecuación con el paso fijo Euler de GSL y compara cada resultado con la solución exacta. También escribe archivos de datos y crea un script de Gnuplot para mostrar las cuatro comparaciones.
+The [C++ program](problem_3.cpp) implements Euler's update directly for each time step, compares the results with the exact solution, writes data files, and creates a Gnuplot script for four step-size comparisons.
 
-Con el entorno Distrobox de la [guía de configuración](README.md) activo, ejecuta desde `docs`:
+With the Distrobox environment from the [setup guide](README.md) active, run this from the `docs` directory:
 
 ```sh
 make plot_3
 ```
 
-Se generan `problem_3.png`, `problem_3.gnuplot` y `problem_3_dt_*.dat`.
+This creates `problem_3.png`, `problem_3.gnuplot`, and `problem_3_dt_*.dat`.
