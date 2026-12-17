@@ -73,3 +73,5 @@
    $$N(t)=N(0)e^{at}.$$
 
    Then solve the equation with \(a=10\) and \(b=3\). Give an intuitive explanation of the results.
+
+   See the [pseudocode, flowchart, and C++ implementation for Problem 6](docs/problem_6.md).
