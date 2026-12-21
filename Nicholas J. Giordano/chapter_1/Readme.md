@@ -46,6 +46,8 @@
 
    where \(\tau_A\) and \(\tau_B\) are the decay time constants for nuclei \(A\) and \(B\), respectively. Use the Euler method to solve these coupled equations for \(N_A(t)\) and \(N_B(t)\). Explore the behavior for different values of the ratio \(\tau_A/\tau_B\).
 
+   See the [pseudocode, flowchart, and C++ implementation for Problem 4](docs/problem_4.md).
+
 5. Consider nuclei of types \(A\) and \(B\), but suppose that nuclei of type \(A\) decay into type \(B\), while nuclei of type \(B\) decay into type \(A\). The corresponding rate equations are
 
    $$\frac{dN_A}{dt}=-\frac{N_A}{\tau}+\frac{N_B}{\tau},$$
