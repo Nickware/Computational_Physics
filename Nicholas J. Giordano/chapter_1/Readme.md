@@ -36,6 +36,8 @@
 
    Use the Euler method to solve for \(v(t)\), using \(a=10\) and \(b=1\). The velocity should approach a constant value at long times; this value is the terminal velocity.
 
+   See the [pseudocode, flowchart, and C++ implementation for Problem 3](docs/problem_3.md).
+
 4. Consider a radioactive-decay problem involving nuclei of types \(A\) and \(B\), with populations \(N_A(t)\) and \(N_B(t)\). Type \(A\) nuclei decay into type \(B\) nuclei, and type \(B\) nuclei also decay:
 
    $$\frac{dN_A}{dt}=-\frac{N_A}{\tau_A},$$

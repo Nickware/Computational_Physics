@@ -79,6 +79,14 @@ make plot_2
 
 Se crean `problem_2.png`, `problem_2.gnuplot` y los archivos de datos `problem_2_dt_*.dat`. El mismo entorno se reutiliza para ambos ejercicios.
 
+Para compilar y generar la gráfica del problema 3:
+
+```sh
+make plot_3
+```
+
+Se crean `problem_3.png`, `problem_3.gnuplot` y los archivos de datos `problem_3_dt_*.dat`.
+
 También puedes ejecutar los pasos por separado:
 
 ```sh
