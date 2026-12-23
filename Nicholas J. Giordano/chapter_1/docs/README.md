@@ -71,6 +71,14 @@ make plot
 
 Esto compila `problem_1.cpp` con GSL, ejecuta la integración y luego llama a Gnuplot. Se crean `problem_1.png`, `problem_1.gnuplot` y los archivos de datos `problem_1_dt_*.dat` en el directorio `docs`.
 
+Para compilar y generar la gráfica del problema 2:
+
+```sh
+make plot_2
+```
+
+Se crean `problem_2.png`, `problem_2.gnuplot` y los archivos de datos `problem_2_dt_*.dat`. El mismo entorno se reutiliza para ambos ejercicios.
+
 También puedes ejecutar los pasos por separado:
 
 ```sh

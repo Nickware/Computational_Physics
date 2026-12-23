@@ -24,6 +24,8 @@
 
    $$x(t)=x(0)+vt.$$
 
+   See the [pseudocode, flowchart, and C++ implementation for Problem 2](docs/problem_2.md).
+
 3. Frictional force commonly increases as an object's velocity increases. For example, a parachute produces air drag larger than that which would normally occur without the parachute.
 
    Consider the simple model
