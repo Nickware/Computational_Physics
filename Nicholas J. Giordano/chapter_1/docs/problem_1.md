@@ -57,6 +57,8 @@ Gnuplot is a plotting program rather than a C++ library, so the program generate
 
 Requirements: a C++ compiler, GSL development files (including `gsl-config`), GNU Make, and Gnuplot. From this directory, run:
 
+For a reusable Linux setup in Distrobox, see the [environment guide](README.md).
+
 ```sh
 make plot
 ```
