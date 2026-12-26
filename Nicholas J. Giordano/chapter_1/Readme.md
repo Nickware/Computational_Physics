@@ -14,6 +14,8 @@
 
    Verify numerically that the Euler method gives the exact result for this case, and prove it analytically.
 
+   See the [pseudocode and flowchart for Problem 1](docs/problem_1.md).
+
 2. The position of an object moving horizontally with constant velocity \(v\) is described by
 
    $$\frac{dx}{dt}=v.$$
