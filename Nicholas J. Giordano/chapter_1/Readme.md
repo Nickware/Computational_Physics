@@ -1,54 +1,65 @@
-# A First numerical problem
+# A First Numerical Problem
 
-## exercises
+## Exercises
 
-1. The velocity of a freely falling object near Earth's surface is described by the equation
+1. The velocity of a freely falling object near Earth's surface is described by
 
-   ![img](file:////tmp/wps-jntorresr/ksohtml/wpsrPig2e.jpg?lastModify=1798418576)-g (1.8)
+   $$\frac{dv}{dt}=-g,$$
 
-   where v is the velocity and g = 9.8 m/s^2 is the acceleration due to gravity. Write a program that employs the Euler method to compute the solution to (1.8); that is, calculate v as a function of t. For simplicity, assume that the initial velocity is zero——that is, the object starts from rest——and calculate the solution for times t = 0 to t = 10 s. Repeat the calculation for several different values of the time step, and compare the results with the exact solution to (1.8). It turns out that for this case the Euler method gives the exact result. Verify this with your numerical results and prove it analytically.-g (1.8)
+   where \(v\) is the velocity and \(g=9.8\,\mathrm{m/s^2}\) is the acceleration due to gravity. Write a program that uses the Euler method to calculate \(v(t)\).
 
-   where v is the velocity and g = 9.8 m/s^2 is the acceleration due to gravity. Write a program that employs the Euler method to compute the solution to (1.8); that is, calculate v as a function of t. For simplicity, assume that the initial velocity is zero——that is, the object starts from rest——and calculate the solution for times t = 0 to t = 10 s. Repeat the calculation for several different values of the time step, and compare the results with the exact solution to (1.8). It turns out that for this case the Euler method gives the exact result. Verify this with your numerical results and prove it analytically.
+   Assume that the initial velocity is zero, so the object starts from rest, and solve for \(t=0\) to \(t=10\,\mathrm{s}\). Repeat the calculation using several different time steps, and compare the results with the exact solution
 
-2. The position of an object moving horizontally with a constant velocity, v, is described by the equation
+   $$v(t)=v(0)-gt.$$
 
-   ​																![img](file:////tmp/wps-jntorresr/ksohtml/wpsXSD1hq.jpg)-v (1.9)
+   Verify numerically that the Euler method gives the exact result for this case, and prove it analytically.
 
-    Assuming that the velocity is a constant, say v = 40 m/s, use the Euler method to solve (1.9) for x as a function of time. Compare your result with the exact solution.
+2. The position of an object moving horizontally with constant velocity \(v\) is described by
 
-3. It is often the case that the frictional force on an object will increase as the object moves faster A fortunate example of this is a parachutist; the role of the parachute is to produce a frictional force due to air drag, which is larger than would normally be the case without the parachute. The physics of air drag will be discussed in more detail in the next chapter. Here we consider a very simple example in which the frictional force depends on the velocity. Assume that the velocity of an object obeys an equation of the form
+   $$\frac{dx}{dt}=v.$$
 
-   ​														![img](file:////tmp/wps-jntorresr/ksohtml/wpsb09vmz.jpg)a-bv (1.10) 
+   Assuming \(v=40\,\mathrm{m/s}\), use the Euler method to find \(x(t)\). Compare the numerical result with the exact solution
 
-​		where a and b are constants. You could think of a as coming from an applied force, such as gravity, while b arises from friction. Note that the 		frictional force is negative (we assume that b > O), so that it opposes the motion, and that it increases in magnitude as the velocity increases. Use the Euler method to solve (1.10) for v as a function of time. A convenient choice of parameters is a = 10 and b = 1. You should find that v approaches a constant value at long times; this is called the terminal velocity.
+   $$x(t)=x(0)+vt.$$
 
-4. Consider a radioactive decay problem involving two types of nuclei, A and B, with populations NA(t) and NB (t). Suppose that type A nuclei decay to form type B nuclei, which then also decay, according to the differential equations 
+3. Frictional force commonly increases as an object's velocity increases. For example, a parachute produces air drag larger than that which would normally occur without the parachute.
 
-   ​																								![img](file:////tmp/wps-jntorresr/ksohtml/wpss7EKuk.jpg) 
+   Consider the simple model
 
-   (1.11)
+   $$\frac{dv}{dt}=a-bv,$$
 
-   ​																								![img](file:////tmp/wps-jntorresr/ksohtml/wpswQeXHu.jpg)  
+   where \(a\) and \(b\) are constants. One may interpret \(a\) as an applied acceleration, such as gravity, and \(b\) as a friction coefficient. The friction term is negative for \(b>0\), so it opposes the motion and increases in magnitude as velocity increases.
 
-   where tA and tB are the decay time constants for each type of nucleus. Use the Euler method to solve these coupled equations for NA and NB as functions of time. Explore the behavior found for different values of the ratio ta/τB.
+   Use the Euler method to solve for \(v(t)\), using \(a=10\) and \(b=1\). The velocity should approach a constant value at long times; this value is the terminal velocity.
 
-5. Consider again a decay problem with two types of nuclei A and B, but now suppose that nuclei of type A decay into ones of type B, while nuclei of type B decay into ones of type A. The corresponding rate equations are then 
+4. Consider a radioactive-decay problem involving nuclei of types \(A\) and \(B\), with populations \(N_A(t)\) and \(N_B(t)\). Type \(A\) nuclei decay into type \(B\) nuclei, and type \(B\) nuclei also decay:
 
-   ​																								![img](file:////tmp/wps-jntorresr/ksohtml/wpsnNlFLf.jpg) 
+   $$\frac{dN_A}{dt}=-\frac{N_A}{\tau_A},$$
 
-   (1.12)
+   $$\frac{dN_B}{dt}=\frac{N_A}{\tau_A}-\frac{N_B}{\tau_B},$$
 
-   ​																								![img](file:////tmp/wps-jntorresr/ksohtml/wpsHahCLw.jpg) 
+   where \(\tau_A\) and \(\tau_B\) are the decay time constants for nuclei \(A\) and \(B\), respectively. Use the Euler method to solve these coupled equations for \(N_A(t)\) and \(N_B(t)\). Explore the behavior for different values of the ratio \(\tau_A/\tau_B\).
 
-    where for simplicity we have assumed that the two types of decay are characterized by the same time constant, t. Solve this system of equations for the numbers of nuclei, NA and NB, as functions of time. Consider different initial conditions, such as NA = 100, NB = 0, etc., and take t = 1 s. Show that your numerical results are consistent with the idea that the system reaches a steady state in which NA and Ng are constant. In such a steady state, the time derivatives d NA/dt and d Nn/dt should vanish.
+5. Consider nuclei of types \(A\) and \(B\), but suppose that nuclei of type \(A\) decay into type \(B\), while nuclei of type \(B\) decay into type \(A\). The corresponding rate equations are
 
-6. Population growth problems often give rise to rate equations that are first order. For example, the equation
+   $$\frac{dN_A}{dt}=-\frac{N_A}{\tau}+\frac{N_B}{\tau},$$
 
-   ​																								![img](file:////tmp/wps-jntorresr/ksohtml/wpslbv22K.jpg) (1.13)
+   $$\frac{dN_B}{dt}=\frac{N_A}{\tau}-\frac{N_B}{\tau},$$
 
-   might describe how the number of individuals in a population, N, varies with time. Here the first term a N corresponds to the birth of new members, while the second term —b N2 corresponds to deaths. The death term is proportional to N2 to allow for the fact that food will become harder to find when the population N becomes large. Begin by solving (1.13) with b = 0 using the Euler method, and compare your numerical result with the exact solution. Then solve (1.13) with a = 10, b = 3. Give an intuitive explanation of your results.
+   where both transitions are characterized by the same time constant \(\tau\). Solve this system using the Euler method for \(N_A(t)\) and \(N_B(t)\).
 
-​														
+   Use different initial conditions, such as \(N_A(0)=100\) and \(N_B(0)=0\), and take \(\tau=1\,\mathrm{s}\). Show that the numerical results reach a steady state in which \(N_A\) and \(N_B\) remain constant. In this state, the derivatives should satisfy
 
+   $$\frac{dN_A}{dt}=\frac{dN_B}{dt}=0.$$
 
+6. Population-growth problems often give rise to first-order rate equations. For example,
 
+   $$\frac{dN}{dt}=aN-bN^2$$
+
+   may describe how the number of individuals in a population, \(N\), varies with time. The term \(aN\) represents births, while \(-bN^2\) represents deaths. The quadratic death term reflects the fact that food and other resources become harder to find as the population grows.
+
+   First solve the logistic equation with \(b=0\) using the Euler method, and compare the numerical result with the exact solution
+
+   $$N(t)=N(0)e^{at}.$$
+
+   Then solve the equation with \(a=10\) and \(b=3\). Give an intuitive explanation of the results.
