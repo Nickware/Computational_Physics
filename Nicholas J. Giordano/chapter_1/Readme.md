@@ -60,6 +60,8 @@
 
    $$\frac{dN_A}{dt}=\frac{dN_B}{dt}=0.$$
 
+   See the [pseudocode, flowchart, and C++ implementation for Problem 5](docs/problem_5.md).
+
 6. Population-growth problems often give rise to first-order rate equations. For example,
 
    $$\frac{dN}{dt}=aN-bN^2$$

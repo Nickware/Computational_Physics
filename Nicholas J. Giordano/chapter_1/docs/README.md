@@ -95,6 +95,14 @@ make plot_4
 
 Se crean `problem_4.png`, `problem_4.gnuplot` y los archivos de datos `problem_4_ratio_*.dat`.
 
+Para compilar y generar la gráfica del problema 5:
+
+```sh
+make plot_5
+```
+
+Se crean `problem_5.png`, `problem_5.gnuplot` y los archivos de datos `problem_5_initial_*.dat`.
+
 También puedes ejecutar los pasos por separado:
 
 ```sh

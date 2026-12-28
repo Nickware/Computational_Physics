@@ -3,9 +3,9 @@ CXXFLAGS ?= -std=c++17 -O2 -Wall -Wextra -pedantic
 GSL_CFLAGS := $(shell gsl-config --cflags)
 GSL_LIBS := $(shell gsl-config --libs)
 
-.PHONY: all plot plot_2 plot_3 plot_4 clean
+.PHONY: all plot plot_2 plot_3 plot_4 plot_5 clean
 
-all: problem_1 problem_2 problem_3 problem_4
+all: problem_1 problem_2 problem_3 problem_4 problem_5
 
 problem_1: problem_1.cpp
 	$(CXX) $(CXXFLAGS) $(GSL_CFLAGS) -o $@ $< $(GSL_LIBS)
@@ -35,8 +35,17 @@ plot_4: problem_4
 	./problem_4
 	gnuplot problem_4.gnuplot
 
+problem_5: problem_5.cpp
+	$(CXX) $(CXXFLAGS) $(GSL_CFLAGS) -o $@ $< $(GSL_LIBS)
+
+plot_5: problem_5
+	./problem_5
+	gnuplot problem_5.gnuplot
+
 clean:
-	rm -f problem_1 problem_2 problem_3 problem_1_dt_*.dat problem_2_dt_*.dat \
-		problem_3_dt_*.dat problem_4_ratio_*.dat problem_1.gnuplot \
-		problem_2.gnuplot problem_3.gnuplot problem_4.gnuplot \
-		problem_1.png problem_2.png problem_3.png problem_4.png
+	rm -f problem_1 problem_2 problem_3 problem_4 problem_5 \
+		problem_1_dt_*.dat problem_2_dt_*.dat \
+		problem_3_dt_*.dat problem_4_ratio_*.dat problem_5_initial_*.dat \
+		problem_1.gnuplot problem_2.gnuplot problem_3.gnuplot \
+		problem_4.gnuplot problem_5.gnuplot problem_1.png problem_2.png \
+		problem_3.png problem_4.png problem_5.png
